@@ -1,4 +1,5 @@
 ﻿import math
+import os
 import time
 from contextlib import nullcontext
 import numpy as np
@@ -9,6 +10,60 @@ from config import (
 )
 from dataset import BinaryTokenDataset
 from model import LanguageModel
+
+
+def _get_hf_api():
+    repo_id = os.getenv("HF_REPO_ID", "").strip()
+    token = os.getenv("HF_TOKEN", "").strip()
+    if not repo_id or not token:
+        return None, None, None
+    try:
+        from huggingface_hub import HfApi
+        return HfApi(token=token), repo_id, token
+    except Exception as e:
+        print(f"[HF WARN] huggingface_hub load nahi hua: {e}")
+        return None, None, None
+
+
+def hf_download_checkpoints():
+    api, repo_id, token = _get_hf_api()
+    if not api:
+        return
+    from huggingface_hub import hf_hub_download
+    CHECKPOINT_DIR.mkdir(parents=True, exist_ok=True)
+    for fname in ("last_checkpoint.pt", "best_model.pt"):
+        local_p = CHECKPOINT_DIR / fname
+        if local_p.exists():
+            continue
+        try:
+            print(f"[HF] Checking remote {repo_id}/{fname} ...")
+            downloaded = hf_hub_download(
+                repo_id=repo_id,
+                filename=fname,
+                repo_type="model",
+                token=token,
+                local_dir=str(CHECKPOINT_DIR),
+            )
+            print(f"[HF] Downloaded checkpoint: {downloaded}")
+        except Exception:
+            print(f"[HF] {fname} abhi repo me nahi hai (fresh start).")
+
+
+def hf_upload_checkpoint(path, step: int):
+    api, repo_id, _ = _get_hf_api()
+    if not api or not path.exists():
+        return
+    try:
+        api.upload_file(
+            path_or_fileobj=str(path),
+            path_in_repo=path.name,
+            repo_id=repo_id,
+            repo_type="model",
+            commit_message=f"Checkpoint {path.name} @ step {step + 1}",
+        )
+        print(f"    [HF SAVED] {path.name} -> {repo_id} (step {step + 1})")
+    except Exception as e:
+        print(f"    [HF WARN] Upload fail ({path.name}): {e}")
 
 
 def get_device():
@@ -95,6 +150,8 @@ def main():
 
     if FORCE_FRESH_START:
         wipe_checkpoints("FORCE_FRESH_START=True")
+    else:
+        hf_download_checkpoints()
 
     start_step, best_val_loss = 0, float("inf")
     if LAST_CHECKPOINT_PATH.exists() and not FORCE_FRESH_START:
@@ -168,6 +225,7 @@ def main():
                     BEST_CHECKPOINT_PATH,
                 )
                 print(f"    [*] New best model saved! val_loss={val_loss:.4f}")
+                hf_upload_checkpoint(BEST_CHECKPOINT_PATH, step)
 
         if (step + 1) % TRAIN_CONFIG["save_interval"] == 0 or is_last:
             torch.save(
@@ -181,6 +239,7 @@ def main():
                 },
                 LAST_CHECKPOINT_PATH,
             )
+            hf_upload_checkpoint(LAST_CHECKPOINT_PATH, step)
 
     print("=" * 72)
     print("[SUCCESS] Training mukammal! Checkpoints:", CHECKPOINT_DIR)
