@@ -1,0 +1,24 @@
+# Python / Virtualenv
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+
+# Large model checkpoints & binary datasets (GitHub 100 MB limit)
+*.pt
+*.pth
+*.bin
+*.safetensors
+checkpoints/
+tokenized_data/
+
+# Local helper / duplicate upload folder
+upload_to_drive/
+
+# Secrets - NEVER commit!
+credentials.json
+token.json
+.env
+*.pem
+*.key
+github_config.json

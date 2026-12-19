@@ -1,0 +1,10 @@
+{
+    "python.defaultInterpreterPath": "H:\\CapCut\\python.exe",
+    "python.analysis.extraPaths": [
+        "${workspaceFolder}"
+    ],
+    "python.analysis.diagnosticSeverityOverrides": {
+        "reportMissingImports": "warning"
+    },
+    "python-envs.defaultEnvManager": "ms-python.python:system"
+}
