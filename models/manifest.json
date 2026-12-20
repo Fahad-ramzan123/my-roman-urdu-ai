@@ -1,0 +1,18 @@
+{
+  "models": [
+    {
+      "version": "v1_base",
+      "file": "v1_base.pt",
+      "size_mb": 384.11,
+      "note": "",
+      "created_utc": "2026-12-20T14:59:04.286950+00:00"
+    },
+    {
+      "version": "v2_chat",
+      "file": "v2_chat.pt",
+      "size_mb": 384.11,
+      "note": "",
+      "created_utc": "2026-12-20T14:59:23.961312+00:00"
+    }
+  ]
+}
