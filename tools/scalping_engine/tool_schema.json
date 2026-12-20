@@ -1,0 +1,13 @@
+{
+  "tool_name": "scalping_engine",
+  "version": "1.0",
+  "description": "Learning-based 1m and 5m crypto scalping pattern detector trained on order-flow, CVD, liquidity sweeps, wick traps, volatility, funding rate, and Fear & Greed. Returns LONG / SHORT / NO_TRADE_CHOP probabilities as JSON.",
+  "supported_symbols": ["BTCUSDT", "ETHUSDT", "SOLUSDT", "BNBUSDT"],
+  "supported_timeframes": ["1m", "5m"],
+  "entrypoint": "predict.py",
+  "arguments": {
+    "symbol": "string (e.g. BTCUSDT)",
+    "tf": "string (1m or 5m)"
+  },
+  "output_format": "json"
+}
