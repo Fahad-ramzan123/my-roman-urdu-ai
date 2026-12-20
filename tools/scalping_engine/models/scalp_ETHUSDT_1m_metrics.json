@@ -1,0 +1,97 @@
+{
+  "symbol": "ETHUSDT",
+  "timeframe": "1m",
+  "train_rows": 2546155,
+  "val_rows": 545605,
+  "test_rows": 545605,
+  "test_accuracy": 0.6471,
+  "best_iteration": 935,
+  "top_features": [
+    {
+      "feature": "hour_sin",
+      "importance": 8136
+    },
+    {
+      "feature": "funding_rate",
+      "importance": 8055
+    },
+    {
+      "feature": "fng_value",
+      "importance": 8005
+    },
+    {
+      "feature": "hour_cos",
+      "importance": 7475
+    },
+    {
+      "feature": "atr_pct_14",
+      "importance": 6941
+    },
+    {
+      "feature": "vol_regime_ratio",
+      "importance": 5527
+    },
+    {
+      "feature": "ema_dist_50",
+      "importance": 4396
+    },
+    {
+      "feature": "dist_low_50",
+      "importance": 4080
+    },
+    {
+      "feature": "dist_high_50",
+      "importance": 3841
+    },
+    {
+      "feature": "delta_sum_20_norm",
+      "importance": 3103
+    },
+    {
+      "feature": "trades_per_vol",
+      "importance": 2918
+    },
+    {
+      "feature": "dow_sin",
+      "importance": 2566
+    }
+  ],
+  "backtests": [
+    {
+      "conf_thresh": 0.45,
+      "trades": 22335,
+      "win_rate_pct": 38.46,
+      "net_return_pct": -100.0,
+      "max_drawdown_pct": 100.0,
+      "profit_factor": 0.565,
+      "fee_round_trip_pct": 0.08
+    },
+    {
+      "conf_thresh": 0.5,
+      "trades": 4392,
+      "win_rate_pct": 39.66,
+      "net_return_pct": -94.94,
+      "max_drawdown_pct": 95.0,
+      "profit_factor": 0.599,
+      "fee_round_trip_pct": 0.08
+    },
+    {
+      "conf_thresh": 0.55,
+      "trades": 494,
+      "win_rate_pct": 38.06,
+      "net_return_pct": -28.33,
+      "max_drawdown_pct": 28.7,
+      "profit_factor": 0.591,
+      "fee_round_trip_pct": 0.08
+    },
+    {
+      "conf_thresh": 0.6,
+      "trades": 29,
+      "win_rate_pct": 44.83,
+      "net_return_pct": -0.96,
+      "max_drawdown_pct": 2.23,
+      "profit_factor": 0.762,
+      "fee_round_trip_pct": 0.08
+    }
+  ]
+}

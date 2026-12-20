@@ -1,0 +1,97 @@
+{
+  "symbol": "BNBUSDT",
+  "timeframe": "1m",
+  "train_rows": 2505498,
+  "val_rows": 536893,
+  "test_rows": 536893,
+  "test_accuracy": 0.786,
+  "best_iteration": 322,
+  "top_features": [
+    {
+      "feature": "atr_pct_14",
+      "importance": 3309
+    },
+    {
+      "feature": "fng_value",
+      "importance": 2906
+    },
+    {
+      "feature": "vol_regime_ratio",
+      "importance": 2882
+    },
+    {
+      "feature": "hour_sin",
+      "importance": 2827
+    },
+    {
+      "feature": "hour_cos",
+      "importance": 2712
+    },
+    {
+      "feature": "funding_rate",
+      "importance": 2514
+    },
+    {
+      "feature": "ema_dist_50",
+      "importance": 1719
+    },
+    {
+      "feature": "dist_low_50",
+      "importance": 1296
+    },
+    {
+      "feature": "trades_per_vol",
+      "importance": 1195
+    },
+    {
+      "feature": "dist_high_50",
+      "importance": 1191
+    },
+    {
+      "feature": "dow_sin",
+      "importance": 956
+    },
+    {
+      "feature": "delta_sum_20_norm",
+      "importance": 700
+    }
+  ],
+  "backtests": [
+    {
+      "conf_thresh": 0.45,
+      "trades": 5855,
+      "win_rate_pct": 38.6,
+      "net_return_pct": -99.02,
+      "max_drawdown_pct": 99.03,
+      "profit_factor": 0.558,
+      "fee_round_trip_pct": 0.08
+    },
+    {
+      "conf_thresh": 0.5,
+      "trades": 605,
+      "win_rate_pct": 38.18,
+      "net_return_pct": -39.62,
+      "max_drawdown_pct": 39.62,
+      "profit_factor": 0.55,
+      "fee_round_trip_pct": 0.08
+    },
+    {
+      "conf_thresh": 0.55,
+      "trades": 31,
+      "win_rate_pct": 54.84,
+      "net_return_pct": 0.38,
+      "max_drawdown_pct": 1.58,
+      "profit_factor": 1.093,
+      "fee_round_trip_pct": 0.08
+    },
+    {
+      "conf_thresh": 0.6,
+      "trades": 0,
+      "win_rate_pct": 0.0,
+      "net_return_pct": 0.0,
+      "max_drawdown_pct": 0.0,
+      "profit_factor": 0.0,
+      "fee_round_trip_pct": 0.08
+    }
+  ]
+}

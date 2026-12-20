@@ -1,0 +1,97 @@
+{
+  "symbol": "BTCUSDT",
+  "timeframe": "1m",
+  "train_rows": 2546155,
+  "val_rows": 545605,
+  "test_rows": 545605,
+  "test_accuracy": 0.7228,
+  "best_iteration": 635,
+  "top_features": [
+    {
+      "feature": "hour_sin",
+      "importance": 5589
+    },
+    {
+      "feature": "atr_pct_14",
+      "importance": 5279
+    },
+    {
+      "feature": "funding_rate",
+      "importance": 5170
+    },
+    {
+      "feature": "fng_value",
+      "importance": 5137
+    },
+    {
+      "feature": "hour_cos",
+      "importance": 4923
+    },
+    {
+      "feature": "vol_regime_ratio",
+      "importance": 4030
+    },
+    {
+      "feature": "ema_dist_50",
+      "importance": 3398
+    },
+    {
+      "feature": "dist_low_50",
+      "importance": 2838
+    },
+    {
+      "feature": "dist_high_50",
+      "importance": 2646
+    },
+    {
+      "feature": "trades_per_vol",
+      "importance": 1903
+    },
+    {
+      "feature": "delta_sum_20_norm",
+      "importance": 1900
+    },
+    {
+      "feature": "dow_sin",
+      "importance": 1800
+    }
+  ],
+  "backtests": [
+    {
+      "conf_thresh": 0.45,
+      "trades": 15930,
+      "win_rate_pct": 36.87,
+      "net_return_pct": -100.0,
+      "max_drawdown_pct": 100.0,
+      "profit_factor": 0.527,
+      "fee_round_trip_pct": 0.08
+    },
+    {
+      "conf_thresh": 0.5,
+      "trades": 6544,
+      "win_rate_pct": 37.65,
+      "net_return_pct": -99.38,
+      "max_drawdown_pct": 99.38,
+      "profit_factor": 0.544,
+      "fee_round_trip_pct": 0.08
+    },
+    {
+      "conf_thresh": 0.55,
+      "trades": 1186,
+      "win_rate_pct": 40.39,
+      "net_return_pct": -51.89,
+      "max_drawdown_pct": 51.89,
+      "profit_factor": 0.625,
+      "fee_round_trip_pct": 0.08
+    },
+    {
+      "conf_thresh": 0.6,
+      "trades": 120,
+      "win_rate_pct": 39.17,
+      "net_return_pct": -7.82,
+      "max_drawdown_pct": 8.95,
+      "profit_factor": 0.593,
+      "fee_round_trip_pct": 0.08
+    }
+  ]
+}
