@@ -28,7 +28,20 @@ AI_CKPT_DIR = BASE_DIR / "ai_model_project" / "checkpoints"
 SCALP_MODELS_DIR = BASE_DIR / "tools" / "scalping_engine" / "models"
 
 
+def _load_dotenv():
+    env_file = BASE_DIR / ".env"
+    if not env_file.exists():
+        return
+    for line in env_file.read_text(encoding="utf-8", errors="ignore").splitlines():
+        s = line.strip()
+        if not s or s.startswith("#") or "=" not in s:
+            continue
+        k, v = s.split("=", 1)
+        os.environ.setdefault(k.strip(), v.strip())
+
+
 def get_token() -> str:
+    _load_dotenv()
     t = os.getenv("HF_TOKEN", "").strip()
     if t:
         return t
@@ -67,10 +80,11 @@ def main():
     print("=" * 68)
 
     if not args.scalp_only:
-        if "best_model.pt" in files:
-            download_file_to("best_model.pt", AI_CKPT_DIR / "best_model.pt", token)
-        else:
-            print("[WARN] best_model.pt repo me nahi mila!")
+        for fname in ("sft_best_model.pt", "best_model.pt"):
+            if fname in files:
+                download_file_to(fname, AI_CKPT_DIR / fname, token)
+            else:
+                print(f"[WARN] {fname} repo me nahi mila!")
         if args.include_resume and "last_checkpoint.pt" in files:
             download_file_to("last_checkpoint.pt", AI_CKPT_DIR / "last_checkpoint.pt", token)
 
